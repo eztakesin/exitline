@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: exitline
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: node server.mjs
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: COINGECKO_API_KEY
+        sync: false
+      - key: COINGECKO_PLAN
+        value: demo
+      - key: SOLANA_RPC_URL
+        value: https://api.mainnet-beta.solana.com

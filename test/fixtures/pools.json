@@ -1,0 +1,13 @@
+{
+  "data": [
+    { "id": "solana_PoolA", "type": "pool",
+      "attributes": { "address": "PoolA111111111111111111111111111111111111111", "name": "THIN / SOL", "pool_created_at": "2026-12-02T00:00:00Z",
+        "reserve_in_usd": "30000", "volume_usd": { "h24": "3500" }, "price_change_percentage": { "h24": "-4.2" } },
+      "relationships": { "dex": { "data": { "id": "raydium", "type": "dex" } } } },
+    { "id": "solana_PoolB", "type": "pool",
+      "attributes": { "address": "PoolB111111111111111111111111111111111111111", "name": "THIN / USDC", "pool_created_at": "2026-12-05T00:00:00Z",
+        "reserve_in_usd": "0", "volume_usd": { "h24": "0" }, "price_change_percentage": { "h24": null } },
+      "relationships": { "dex": { "data": { "id": "orca", "type": "dex" } } } }
+  ],
+  "included": [ { "id": "raydium", "type": "dex", "attributes": { "name": "Raydium" } } ]
+}

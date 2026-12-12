@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exitline: mark-to-exit for Solana wallets</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Exitline</h1>
+    <p class="lede">Your wallet says what your tokens are priced at. Exitline estimates what you would get if you sold them.</p>
+  </header>
+
+  <form id="wallet-form" autocomplete="off">
+    <label for="wallet">Solana wallet address</label>
+    <div class="row">
+      <input id="wallet" name="wallet" spellcheck="false" placeholder="Paste an address, or connect a wallet" required>
+      <button type="submit">Check exits</button>
+      <button type="button" id="connect">Connect wallet</button>
+    </div>
+    <label class="inline" for="participation">Share of 24h volume you are willing to be
+      <select id="participation">
+        <option value="0.05">5%</option>
+        <option value="0.1" selected>10%</option>
+        <option value="0.25">25%</option>
+      </select>
+    </label>
+  </form>
+
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <section id="summary" hidden>
+    <div class="tile"><span class="k">Mark-to-market</span><span class="v" id="mtm"></span></div>
+    <div class="tile"><span class="k">Mark-to-exit</span><span class="v" id="mte"></span></div>
+    <div class="tile"><span class="k">Lost to price impact</span><span class="v" id="haircut"></span></div>
+    <p class="note" id="counts"></p>
+  </section>
+
+  <section id="positions" hidden>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Token</th>
+          <th scope="col" class="n">Value</th>
+          <th scope="col" class="n">Pool depth</th>
+          <th scope="col" class="n">24h volume</th>
+          <th scope="col" class="n">Impact if sold at once</th>
+          <th scope="col" class="n">Exit value</th>
+          <th scope="col" class="n">Days to exit</th>
+          <th scope="col">Exit</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="note">Select a row to size a trade in that token.</p>
+  </section>
+
+  <section id="detail" hidden>
+    <h2 id="detail-title"></h2>
+    <form id="size-form" class="row">
+      <label for="size">Trade size in USD</label>
+      <input id="size" type="number" min="1" step="1" value="1000" required>
+      <button type="submit">Size it</button>
+    </form>
+    <dl id="sizing"></dl>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Pool</th>
+          <th scope="col">DEX</th>
+          <th scope="col" class="n">Reserve</th>
+          <th scope="col" class="n">24h volume</th>
+          <th scope="col" class="n">Impact if all here</th>
+          <th scope="col" class="n">Max at 1% impact</th>
+        </tr>
+      </thead>
+      <tbody id="pool-rows"></tbody>
+    </table>
+  </section>
+
+  <footer>
+    <p>Figures are estimates from pool reserves and traded volume, using a constant-product model. They are not quotes and not financial advice.</p>
+    <p><a href="https://www.coingecko.com/en/api" rel="noopener">Data by CoinGecko API</a>. Balances are read from Solana.</p>
+  </footer>
+</main>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

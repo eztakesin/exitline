@@ -1,0 +1,12 @@
+{
+  "name": "exitline",
+  "version": "0.1.0",
+  "description": "Mark-to-exit for Solana wallets: what your long-tail bags are worth if you actually sell them.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22.9" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "test": "node --test"
+  }
+}
